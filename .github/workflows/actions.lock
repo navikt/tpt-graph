@@ -5,14 +5,14 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/actions.lock': []
     '.github/workflows/automerge.yaml':
-        - 'navikt/automerge-dependabot@v1.7.0'
+        - 'navikt/automerge-dependabot@v1.8.0'
     '.github/workflows/main.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'nais/deploy@7b60caaded00332e9aa117a8342daa0876851dfe'
+        - 'nais/deploy@6fe576e10c7a325643bad96566bd6cb180a2f782'
         - 'nais/docker-build-push@d3a1f7e259ecc381a50435e1d4add9059429ebd7'
     '.github/workflows/query-workspace.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'nais/deploy@7b60caaded00332e9aa117a8342daa0876851dfe'
+        - 'nais/deploy@6fe576e10c7a325643bad96566bd6cb180a2f782'
         - 'nais/docker-build-push@d3a1f7e259ecc381a50435e1d4add9059429ebd7'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
@@ -91,9 +91,9 @@ dependencies:
             - 'aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25'
             - 'oras-project/setup-oras@5e2f2482b30b0cb3e14e67f89a80c88c659a7c63'
             - 'sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6'
-    'nais/deploy@7b60caaded00332e9aa117a8342daa0876851dfe':
+    'nais/deploy@6fe576e10c7a325643bad96566bd6cb180a2f782':
         ref: 'v2'
-        commit: 'sha1-7b60caaded00332e9aa117a8342daa0876851dfe'
+        commit: 'sha1-6fe576e10c7a325643bad96566bd6cb180a2f782'
         owner_id: 29488289
         repo_id: 166402203
     'nais/docker-build-push@d3a1f7e259ecc381a50435e1d4add9059429ebd7':
@@ -115,9 +115,9 @@ dependencies:
             - 'docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121'
             - 'docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd'
             - 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093'
-    'navikt/automerge-dependabot@v1.7.0':
-        ref: 'v1.7.0'
-        commit: 'sha1-2c57e8fdb262ad558901e1242c89b19346e3a7a1'
+    'navikt/automerge-dependabot@v1.8.0':
+        ref: 'v1.8.0'
+        commit: 'sha1-69852d2204654904759e85f88f4a45bbf8854905'
         owner_id: 11848947
         repo_id: 982732266
     'oras-project/setup-oras@5e2f2482b30b0cb3e14e67f89a80c88c659a7c63':
