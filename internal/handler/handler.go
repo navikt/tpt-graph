@@ -172,6 +172,10 @@ func (h *Handler) queryByHostname(ctx context.Context, data *pageData, hostname 
 // queryByPath looks up namespace(s) for a given path fragment.
 func (h *Handler) queryByPath(ctx context.Context, data *pageData, path string) {
 	data.IngressMode = "path"
+	path = strings.TrimRight(path, "/")
+	if path == "" {
+		path = "/"
+	}
 	matches, err := h.neo4j.FindNamespaceByPath(ctx, path)
 	if err != nil {
 		slog.Error("neo4j path query failed", "err", err)

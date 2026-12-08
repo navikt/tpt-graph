@@ -184,6 +184,41 @@ func TestIngress(t *testing.T) {
 	}
 }
 
+func TestIngressPathTrailingSlash(t *testing.T) {
+	tests := []struct {
+		name     string
+		query    string
+		wantPath string
+	}{
+		{"URL with trailing slash", "?q=https://foo.nav.no/some/path/", "/some/path"},
+		{"path with trailing slash", "?q=/some/path/", "/some/path"},
+		{"URL without trailing slash", "?q=https://foo.nav.no/some/path", "/some/path"},
+		{"root path remains searchable", "?q=/", "/"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			querier := &mockNeo4j{
+				findNamespaceByPathFn: func(_ context.Context, path string) ([]neo4j.IngressMatch, error) {
+					if path != tt.wantPath {
+						return nil, nil
+					}
+					return []neo4j.IngressMatch{{Namespace: "example-team", Workloads: []string{"example-app"}}}, nil
+				},
+			}
+			h := New(querier, &mockWhodis{})
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/ingress"+tt.query, nil))
+			if rec.Code != http.StatusOK {
+				t.Fatalf("want status %d, got %d", http.StatusOK, rec.Code)
+			}
+			if !strings.Contains(rec.Body.String(), "example-app") {
+				t.Fatal("expected the ingress workload to be found")
+			}
+		})
+	}
+}
+
 // --- /dependency ---
 
 func TestDependency(t *testing.T) {
