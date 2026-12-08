@@ -116,6 +116,34 @@ func TestIngress(t *testing.T) {
 			wantBody:   "tpt-graph",
 		},
 		{
+			name:  "hostname without scheme dispatches hostname query",
+			query: "?q=foo.nav.no",
+			neo4j: &mockNeo4j{
+				findNamespaceByIngressFn: func(_ context.Context, hostname string) (neo4j.IngressMatch, error) {
+					if hostname != "foo.nav.no" {
+						return neo4j.IngressMatch{}, nil
+					}
+					return neo4j.IngressMatch{Namespace: "example-team", Workloads: []string{"example-app"}}, nil
+				},
+			},
+			wantStatus: http.StatusOK,
+			wantBody:   "example-app",
+		},
+		{
+			name:  "hostname with path and no scheme dispatches path query",
+			query: "?q=foo.nav.no/some/path/",
+			neo4j: &mockNeo4j{
+				findNamespaceByPathFn: func(_ context.Context, path string) ([]neo4j.IngressMatch, error) {
+					if path != "/some/path" {
+						return nil, nil
+					}
+					return []neo4j.IngressMatch{{Namespace: "example-team", Workloads: []string{"example-app"}}}, nil
+				},
+			},
+			wantStatus: http.StatusOK,
+			wantBody:   "example-app",
+		},
+		{
 			name:  "path-only input dispatches path query",
 			query: "?q=/some/path",
 			neo4j: &mockNeo4j{
@@ -145,6 +173,13 @@ func TestIngress(t *testing.T) {
 		{
 			name:       "URL with query params renders validation error",
 			query:      "?q=https://foo.nav.no%3Fx%3D1",
+			neo4j:      &mockNeo4j{},
+			wantStatus: http.StatusOK,
+			wantBody:   "query parameters",
+		},
+		{
+			name:       "hostname without scheme still rejects query params",
+			query:      "?q=foo.nav.no%3Fx%3D1",
 			neo4j:      &mockNeo4j{},
 			wantStatus: http.StatusOK,
 			wantBody:   "query parameters",

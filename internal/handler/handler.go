@@ -93,7 +93,7 @@ func (h *Handler) handleHome(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleIngress dispatches to ingress-by-hostname or ingress-by-path based on
-// what the user typed:
+// what the user typed, defaulting bare domain names to https:
 //   - Valid http/https URL with no path (or just "/")  → hostname query
 //   - Valid http/https URL with a real path            → path query using that path
 //   - Starts with "/"                                  → path query directly
@@ -114,11 +114,15 @@ func (h *Handler) handleIngress(w http.ResponseWriter, r *http.Request) {
 	render(w, h.templates["ingress"], data)
 }
 
-// runURLSearch parses a full URL and dispatches to hostname or path query.
+// runURLSearch parses a URL or domain name and dispatches to hostname or path query.
 func (h *Handler) runURLSearch(r *http.Request, data *pageData, raw string) {
+	hasScheme := strings.Contains(raw, "://")
+	if !hasScheme {
+		raw = "https://" + raw
+	}
 	u, err := url.Parse(raw)
-	if err != nil || u.Host == "" {
-		data.IngressError = "Invalid input — enter a URL (https://example.nav.no) or a path (/my/path)."
+	if err != nil || u.Host == "" || (!hasScheme && !strings.Contains(u.Hostname(), ".")) {
+		data.IngressError = "Invalid input — enter a hostname (example.nav.no), a URL (https://example.nav.no), or a path (/my/path)."
 		return
 	}
 	if u.Scheme != "http" && u.Scheme != "https" {
