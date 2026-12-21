@@ -8,11 +8,11 @@ workflows:
         - 'navikt/automerge-dependabot@v1.9.0'
     '.github/workflows/main.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'nais/deploy@92b98b553310e3c9b581006f6c5fa969efd3d3e0'
+        - 'nais/deploy@c9daf8cb60fe658773964ad6d548d92d441705c7'
         - 'nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef'
     '.github/workflows/query-workspace.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'nais/deploy@92b98b553310e3c9b581006f6c5fa969efd3d3e0'
+        - 'nais/deploy@c9daf8cb60fe658773964ad6d548d92d441705c7'
         - 'nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
@@ -91,9 +91,9 @@ dependencies:
             - 'aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25'
             - 'oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128'
             - 'sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532'
-    'nais/deploy@92b98b553310e3c9b581006f6c5fa969efd3d3e0':
+    'nais/deploy@c9daf8cb60fe658773964ad6d548d92d441705c7':
         ref: 'v2'
-        commit: 'sha1-92b98b553310e3c9b581006f6c5fa969efd3d3e0'
+        commit: 'sha1-c9daf8cb60fe658773964ad6d548d92d441705c7'
         owner_id: 29488289
         repo_id: 166402203
     'nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef':
